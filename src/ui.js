@@ -19,6 +19,11 @@ export function h(tag, attrs = {}, ...kids) {
   return el;
 }
 
+// Small screens (like the 800x480 Raspberry Pi touch display) get a compact
+// layout: see the end of style.css.
+export const COMPACT = matchMedia('(max-height: 560px), (max-width: 900px)').matches;
+if (COMPACT) document.documentElement.classList.add('compact');
+
 export function button(label, onClick, cls = '') {
   return h('button', { class: `btn ${cls}`, onclick: (e) => { sfx.click(); onClick(e); } }, label);
 }
