@@ -24,6 +24,10 @@ On GitHub, go to **Settings → Pages**, set **Source** to "Deploy from a branch
 
 Progress is saved in the browser on that computer. **Grown-ups → Download backup** saves a copy you can load somewhere else.
 
+### Small screens
+
+On a small screen (up to 560 pixels tall or 900 wide, like the 800×480 Raspberry Pi touch display) the game uses a compact layout, so everything fits without scrolling. It picks the layout when the page loads, so reload after changing the window size. For the most room, run the browser full screen (F11), or start Chromium in kiosk mode: `chromium --kiosk http://localhost:8000` (on older Raspberry Pi OS the command is `chromium-browser`).
+
 ## What's in the game
 
 | | |

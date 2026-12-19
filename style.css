@@ -408,3 +408,138 @@ body.rage-mode .modal-wrap { background: rgba(10, 6, 14, 0.6); }
 .rage-board-modal { display: grid; gap: 10px; }
 .rage-board-modal .tabs { margin-bottom: 0; }
 .rage-board-modal > div { overflow-x: auto; }
+
+/* ======================================================================
+   Small screens (the 800x480 Raspberry Pi touch display, small laptops).
+   html.compact is set when the game loads on a screen up to 560px tall or
+   900px wide (see COMPACT in ui.js); bigger screens keep the layout above.
+   ====================================================================== */
+html.compact body { font-size: 16px; }
+html.compact h2 { font-size: 13px; }
+html.compact h3 { font-size: 10px; }
+html.compact .small { font-size: 14px; }
+html.compact .btn { font-size: 16px; padding: 7px 12px; border-radius: 12px; }
+html.compact .btn.small { font-size: 14px; padding: 5px 10px; border-radius: 10px; }
+html.compact .btn.big { font-size: 18px; padding: 9px 18px; }
+
+/* home */
+html.compact .topbar { top: 8px; left: 8px; right: 8px; gap: 8px; }
+html.compact .nameplate { font-size: 11px; padding: 7px 12px; }
+html.compact .acorns { font-size: 11px; padding: 4px 12px 4px 8px; }
+html.compact .acorns .ico { font-size: 16px; }
+html.compact .actions { top: 56px; right: 8px; width: 176px; gap: 6px; }
+html.compact .btn.act { font-size: 16px; padding: 6px 12px; gap: 8px; }
+html.compact .btn.act .emo { font-size: 18px; width: 22px; }
+html.compact .btn.act.play { font-size: 10px; padding: 10px 12px; }
+html.compact .stats { left: 8px; bottom: 8px; width: 200px; padding: 8px 10px; gap: 4px; border-radius: 12px; }
+html.compact .stat { grid-template-columns: 20px 50px 1fr; font-size: 14px; gap: 4px; }
+html.compact .stat .ico { font-size: 15px; }
+html.compact .bar { height: 11px; }
+html.compact .bubble { font-size: 16px; padding: 7px 12px; max-width: 280px; border-radius: 13px; }
+html.compact #toasts { top: 52px; }
+html.compact .toast { font-size: 9px; padding: 8px 14px; }
+
+/* side panels (games, feed, shop, wardrobe, garden) */
+html.compact .panel { top: 8px; right: 8px; bottom: 8px; width: min(440px, 56vw); border-radius: 16px; }
+html.compact .panel-head { padding: 8px 12px 6px; }
+html.compact .panel-head .x, html.compact .panel-head .btn { padding: 3px 9px; }
+html.compact .panel-body { padding: 10px 12px; }
+html.compact .panel-foot { padding: 8px 12px; }
+html.compact .panel-note { margin-bottom: 8px; }
+html.compact .tabs { gap: 4px; margin-bottom: 8px; }
+html.compact .tab { font-size: 14px; padding: 3px 9px; }
+html.compact .grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+html.compact .card { padding: 6px; border-radius: 12px; }
+html.compact .card img { width: 54px; height: 54px; }
+html.compact .card .nm { font-size: 14px; }
+html.compact .card .pr { font-size: 13px; }
+html.compact .card .count { font-size: 13px; top: 4px; right: 6px; }
+html.compact .card .none-ico { font-size: 30px; height: 54px; }
+html.compact .detail { grid-template-columns: 52px 1fr auto; gap: 8px; }
+html.compact .detail img { width: 52px; height: 52px; }
+html.compact .paint-row { grid-template-columns: 52px 1fr; gap: 6px; margin-bottom: 6px; }
+html.compact .swatches { gap: 6px; }
+html.compact .swatch { width: 28px; height: 28px; }
+html.compact .progress-card { padding: 8px 10px; gap: 6px; margin-bottom: 10px; border-radius: 12px; }
+html.compact .pc-head b { font-size: 9px; }
+html.compact .mini-kb, html.compact .mk-row { gap: 3px; }
+html.compact .mk-row:nth-child(2) { margin-left: 8px; }
+html.compact .mk-row:nth-child(3) { margin-left: 20px; }
+html.compact .mk { width: auto; min-width: 22px; padding: 0 3px; height: 22px; font-size: 8px; border-radius: 5px; }
+/* games in two columns, without the one-line descriptions, so they all fit */
+html.compact .game-list { grid-template-columns: 1fr 1fr; gap: 6px; }
+html.compact .game-card { grid-template-columns: 30px 1fr; gap: 6px; padding: 7px 8px; border-radius: 12px; }
+html.compact .gemo { font-size: 22px; }
+html.compact .gtxt b { font-size: 9px; }
+html.compact .gtxt > span:not(.best) { display: none; }
+html.compact .gtxt .best { font-size: 13px; line-height: 1.2; }
+html.compact .kb-note { padding: 6px 10px; margin-bottom: 8px; }
+
+/* pop-up windows */
+html.compact .modal-wrap { padding: 8px; }
+html.compact .modal { padding: 14px 16px; border-radius: 16px; max-height: calc(100vh - 16px); }
+html.compact .modal .x { top: 8px; right: 8px; }
+html.compact .modal label { margin: 10px 0 4px; }
+html.compact .row { margin-top: 10px; gap: 8px; }
+html.compact .unlock { gap: 8px; }
+html.compact .big-banner { font-size: 12px; }
+html.compact .heat-kb { font-size: 12px; }
+
+/* Gnome Depot intro */
+html.compact .depot-card { top: 8px; right: 8px; bottom: 8px; width: min(420px, 54vw); padding: 10px 14px; gap: 5px; border-radius: 16px; }
+html.compact .depot-card label { margin-top: 2px; }
+html.compact .depot-card .sign { font-size: 13px; padding: 3px 14px 5px; }
+html.compact .depot-card .row { margin-top: 4px; }
+html.compact .depot-card { top: 6px; bottom: 6px; padding: 8px 12px; gap: 3px; }
+html.compact .depot-card input { padding: 4px 8px; }
+html.compact .depot-card p { font-size: 14px; line-height: 1.3; }
+html.compact .depot-card label { margin-top: 0; }
+html.compact .depot-card .sign { font-size: 12px; padding: 2px 12px 4px; }
+html.compact .depot-card .swatch { width: 26px; height: 26px; }
+html.compact .depot-card .tab { padding: 2px 9px; }
+html.compact .depot-card .btn.big { padding: 7px 16px; }
+html.compact .modal input[type=text], html.compact .modal select, html.compact .depot-card input { font-size: 15px; padding: 6px 8px; }
+
+/* typing games */
+html.compact .type-screen { padding: 52px 8px 8px; gap: 6px; }
+html.compact .g-top { top: 8px; left: 8px; right: 8px; gap: 6px; }
+html.compact .pill { font-size: 9px; padding: 7px 9px; }
+html.compact .air-meter { height: 28px; min-width: 120px; }
+html.compact .air-meter .t { font-size: 9px; }
+html.compact .gerald { top: 52px; left: 8px; max-width: 260px; padding: 7px 10px; }
+html.compact .type-card { width: min(780px, 72vw); padding: 10px 12px 12px; gap: 6px; border-radius: 16px; max-height: calc(100vh - 60px); overflow-y: auto; scrollbar-width: none; }
+html.compact .tc-title { font-size: 10px; }
+html.compact .intro, html.compact .results { gap: 6px; padding: 2px; }
+html.compact .intro p { line-height: 1.4; }
+html.compact .countdown { font-size: 32px; padding: 10px; }
+html.compact .countdown.small { font-size: 14px; }
+html.compact .res-best { font-size: 9px; padding: 5px 12px; }
+html.compact .res-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 6px; }
+html.compact .res-grid > div { padding: 5px; font-size: 14px; border-radius: 10px; }
+html.compact .res-grid b { font-size: 13px; }
+html.compact .tp-sign { padding: 8px 12px; border-radius: 12px; }
+html.compact .tp-line { line-height: 1.7; }
+html.compact .typepad { gap: 6px; }
+html.compact .cafe-stars { font-size: 26px; }
+
+/* Grand Gnome Prix (and Gnomageddon) */
+html.compact .type-screen.race { padding: 52px 8px 8px; }
+html.compact .type-card.race { max-height: calc(100vh - 60px); }
+html.compact .race-board { top: 52px; left: 8px; min-width: 180px; padding: 6px 8px; gap: 2px; }
+html.compact .rb-row { font-size: 14px; }
+html.compact .speedo { top: 52px; right: 8px; width: 92px; height: 92px; }
+html.compact .sp-needle { height: 28px; }
+html.compact .sp-num { font-size: 16px; top: 46px; }
+html.compact .sp-unit { bottom: 7px; font-size: 7px; }
+html.compact .start-lights { gap: 10px; padding: 10px 14px; }
+html.compact .start-lights i { width: 30px; height: 30px; }
+html.compact .race-wpm { font-size: 14px; }
+html.compact .race-wpm b { font-size: 34px; }
+html.compact .prize-shelf { gap: 2px; padding: 4px 6px; }
+html.compact .prize { width: 66px; font-size: 7px; }
+html.compact .prize img { width: 42px; height: 42px; }
+html.compact .prize-won { padding: 6px 12px; }
+html.compact .prize-won b { font-size: 10px; }
+html.compact .rage-series .tab { font-size: 13px; padding: 3px 8px; }
+html.compact .rage-initials { font-size: 20px; padding: 6px 4px 4px 8px; }
+html.compact .rage-boards { grid-template-columns: 1fr; gap: 8px; }
