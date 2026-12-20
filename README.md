@@ -16,7 +16,7 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-It needs a real keyboard (a laptop, a desktop, or a tablet with a keyboard attached). Phones aren't supported.
+It needs a real keyboard (a laptop, a desktop, or a tablet with a keyboard attached). Phones aren't supported, except for the grown-ups' race, [Gnomageddon](#for-grown-ups-gnomageddon-), which works on a phone's own keyboard.
 
 ### Putting it online (free)
 
@@ -119,11 +119,12 @@ leaderboard/               the Cloudflare Worker + database for Gnomageddon's sc
 
 ## For grown-ups: Gnomageddon 🔥
 
-A secret, meaner Grand Gnome Prix for adults having typing speed contests. On the garden screen, type **gnomageddon** (or open the game with `#gnomageddon` on the end of the address, which works on a fresh computer too).
+A meaner Grand Gnome Prix for adults having typing speed contests. Press the black **🔥 Gnomageddon** button at the top of the garden (or at the bottom of the Gnome Depot intro, so a grown-up doesn't have to adopt a gnome first). The old ways still work too: type **gnomageddon** on the garden screen, or open the game with `#gnomageddon` on the end of the address.
 
 - Spiked cars at dusk, rude critter rivals (Pincushion, Nutcase and Hare Trigger), sparks and SMASH! when you overtake, and a gnome in sunglasses with a lot to say.
 - You type **complete sentences** with capitals and all the punctuation. No finger hints and no on-screen keyboard. Pick a set: *Pride & Prejudice* (chapter one from the top every race, so everyone types the same text), *Famous First Lines*, *Gnome Noir*, *Per My Last Email*, *Nature Documentary*, *Trash Talk*, *Strongly Worded Letters*, *Villain Monologues*, or *Chaos Mix*.
 - Enter your initials. **Score = WPM × accuracy²** (80 WPM at 95% scores 72). Every finished race goes on the leaderboard: the top scores at each race length, and each set of initials' full history.
+- **Works on phones and tablets**, typing on their own on-screen keyboard. Phone races go on a separate **📱 Mobile** leaderboard, so thumbs never race a real keyboard. The leaderboard window has a tab to look at either board. (A tablet with a mouse or trackpad counts as a keyboard.) The phone's keyboard pops up when the start lights come on; if you put it away mid-race, tap the text to bring it back.
 - It never touches the kid's save: no key levels, acorns, trophies or history.
 
 Scores stay in the browser until you set up the shared leaderboard on Cloudflare: see [leaderboard/README.md](leaderboard/README.md). To change the secret code, edit `src/rage/config.js`.

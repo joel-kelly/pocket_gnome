@@ -23,6 +23,10 @@ export function h(tag, attrs = {}, ...kids) {
 // layout: see the end of style.css.
 export const COMPACT = matchMedia('(max-height: 560px), (max-width: 900px)').matches;
 if (COMPACT) document.documentElement.classList.add('compact');
+// Phones and tablets with no keyboard or mouse: typing happens on the on-screen keyboard.
+// (Only Gnomageddon works this way; it keeps a separate leaderboard for these.)
+export const MOBILE = matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches;
+if (MOBILE) document.documentElement.classList.add('mobile');
 
 export function button(label, onClick, cls = '') {
   return h('button', { class: `btn ${cls}`, onclick: (e) => { sfx.click(); onClick(e); } }, label);

@@ -543,3 +543,57 @@ html.compact .prize-won b { font-size: 10px; }
 html.compact .rage-series .tab { font-size: 13px; padding: 3px 8px; }
 html.compact .rage-initials { font-size: 20px; padding: 6px 4px 4px 8px; }
 html.compact .rage-boards { grid-template-columns: 1fr; gap: 8px; }
+
+/* ======================================================================
+   The way into Gnomageddon (garden top bar and the Gnome Depot intro)
+   ====================================================================== */
+.btn.rage-link { background: #1d1b1e; color: #ffc81e; border-color: #ff4a2e; }
+.btn.rage-link:hover { border-color: #ffc81e; }
+.depot-rage { margin-top: auto; padding-top: 6px; border-top: 2px dashed var(--line); display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 15px; color: var(--muted); }
+html.compact .topbar .rage-link { font-size: 13px; padding: 5px 9px; }
+
+/* ======================================================================
+   Gnomageddon on phones and tablets (html.mobile: a touch screen and no
+   mouse, see MOBILE in ui.js). Typing goes through an invisible text box
+   (.rage-ghost) so the phone's own keyboard comes up, and everything sits in
+   the part of the screen that keyboard leaves free (--vv-top, --vv-h).
+   ====================================================================== */
+.rage-ghost { position: fixed; top: 0; left: 0; width: 2px; height: 2px; padding: 0; border: 0; opacity: 0; font-size: 16px; /* 16px or iPhones zoom in */ pointer-events: none; caret-color: transparent; }
+html.mobile .btn, html.mobile .tab { touch-action: manipulation; }
+html.mobile body.rage-mode #ui { top: var(--vv-top, 0px); bottom: auto; height: var(--vv-h, 100%); }
+html.mobile body.rage-mode .g-top { top: 6px; left: 6px; right: 6px; gap: 4px; }
+html.mobile body.rage-mode .g-top .pill { font-size: 9px; padding: 6px 7px; }
+html.mobile body.rage-mode .g-top .pill.title { display: none; }
+html.mobile body.rage-mode .type-screen.race { padding: 42px 6px 6px; }
+html.mobile body.rage-mode .type-card.race { width: 100%; padding: 8px 8px 10px; gap: 4px; max-height: calc(var(--vv-h, 100vh) - 48px); border-radius: 14px; }
+html.mobile body.rage-mode .type-card.race .tp-sign { padding: 6px 6px; border-width: 4px; }
+html.mobile body.rage-mode .type-card.race .tp-line, html.mobile body.rage-mode .type-card.race .tp-next { font-size: 13px; line-height: 1.8; }
+html.mobile body.rage-mode .rage-src { font-size: 8px; min-height: 1.2em; }
+html.mobile body.rage-mode .race-board { top: 40px; left: 6px; min-width: 0; padding: 4px 7px; gap: 1px; border-radius: 10px; }
+html.mobile body.rage-mode .rb-row { grid-template-columns: 12px 18px auto auto; gap: 4px; font-size: 12px; }
+html.mobile body.rage-mode .rb-row b { font-size: 8px; }
+html.mobile body.rage-mode .rb-name { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.mobile body.rage-mode .speedo { top: 40px; right: 6px; width: 72px; height: 72px; border-width: 3px; }
+html.mobile body.rage-mode .sp-dial { inset: 5px; }
+html.mobile body.rage-mode .sp-needle { height: 22px; }
+html.mobile body.rage-mode .sp-num { font-size: 13px; top: 36px; }
+html.mobile body.rage-mode .sp-unit { font-size: 6px; bottom: 6px; }
+html.mobile body.rage-mode .race-tag { font-size: 11px; padding: 2px 6px; }
+html.mobile body.rage-mode .start-lights { transform: scale(0.8); }
+html.mobile body.rage-mode .rage-intro p:not(.small) { font-size: 15px; }
+html.mobile body.rage-mode .rage-intro .race-len .tab, html.mobile body.rage-mode .rage-results .race-len .tab { font-size: 13px; padding: 3px 8px; }
+html.mobile body.rage-mode .modal { padding: 12px 10px; }
+html.mobile body.rage-mode .rage-table td, html.mobile body.rage-mode .rage-table th { padding: 4px 3px; }
+.rage-phone-note { color: var(--rage-yel) !important; }
+.rage-devices .tab { font-size: 15px; }
+/* the keyboard got put away mid-race */
+.type-card.ghost-lost { position: relative; }
+.type-card.ghost-lost::after { content: 'Tap here to bring your keyboard back'; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(29, 27, 30, 0.82); color: #ffc81e; font: 11px/1.6 var(--display); text-align: center; padding: 10px; border-radius: inherit; }
+/* keep Start / Race again in reach at the bottom of the card, however long it scrolls */
+html.mobile body.rage-mode .rage-intro > .row, html.mobile body.rage-mode .rage-results > .row { position: sticky; bottom: -10px; margin: 4px -8px -10px; padding: 8px 6px 10px; background: rgba(29, 27, 30, 0.97); border-top: 2px solid #4a4650; z-index: 1; }
+html.mobile body.rage-mode .rage-intro > .row .btn, html.mobile body.rage-mode .rage-results > .row .btn { font-size: 15px; padding: 6px 10px; }
+html.mobile body.rage-mode .rage-intro > .row .btn.big { font-size: 17px; }
+html.mobile body.rage-mode .rage-results .res-grid { grid-template-columns: 1fr 1fr; }
+html.mobile body.rage-mode .rage-results .race-wpm b { font-size: 30px; }
+html.mobile body.rage-mode .rage-boards > div { overflow-x: auto; }
+html.mobile body.rage-mode .rage-table { font-size: 9px; }
