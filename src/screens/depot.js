@@ -2,7 +2,7 @@
 // garden gnome. Repaint it (it wakes up with the first brushstroke!), name it,
 // take it home.
 import * as THREE from '../../vendor/three.module.min.js';
-import { h, button } from '../ui.js';
+import { h, button, MOBILE } from '../ui.js';
 import { sfx } from '../audio.js';
 import { VoxelModel, buildMesh, hash3 } from '../voxel.js';
 import { Gnome } from '../gnome.js';
@@ -106,10 +106,12 @@ export class DepotScreen {
       h('label', { for: 'kid-name' }, "What's YOUR name?"), this.kid,
       h('label', {}, 'Paint your gnome'), h('div', { class: 'paint-row' }, h('span', { class: 'lbl' }, 'Style'), styles), ...rows,
       h('label', { for: 'gnome-name' }, 'Name your gnome'), h('div', { class: 'name-row' }, this.name, dice),
-      h('div', { class: 'row' }, button('Take it home! 🏡', () => this.takeHome(), 'gold big'))));
+      h('div', { class: 'row' }, button('Take it home! 🏡', () => this.takeHome(), 'gold big')),
+      // Grown-ups who only came for the race (often on a phone) don't have to adopt a gnome first.
+      h('div', { class: 'depot-rage' }, h('span', {}, 'Grown-up here to race?'), button('🔥 Gnomageddon', () => { sfx.vroom(); this.game.go('rage'); }, 'small rage-link'))));
     this.tag = h('div', { class: 'price-tag' }, 'CLEARANCE', h('small', {}, 'free to a good home'));
     this.root.append(this.tag);
-    setTimeout(() => this.kid.focus(), 50);
+    if (!MOBILE) setTimeout(() => this.kid.focus(), 50); // (on a phone that would throw the keyboard up over the gnome)
   }
 
   setStyle(id) {

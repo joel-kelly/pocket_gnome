@@ -46,9 +46,20 @@ You need a free Cloudflare account and Node.js. From this `leaderboard/` folder:
 
 Optional: in `wrangler.toml`, change `ALLOWED_ORIGIN` from `"*"` to your game's address (e.g. `"https://you.github.io"`) and deploy again, so only your page can post scores from a browser.
 
+## Updating it (the Mobile leaderboard)
+
+Phone races have their own leaderboard. If you set this up before that existed, run these two once from this `leaderboard/` folder to add it:
+
+```bash
+npx wrangler d1 migrations apply gnomageddon --remote
+npx wrangler deploy
+```
+
+(The first adds a `device` column; every score already there stays on the keyboard board. The second puts the new Worker online.) Until you do, phone races are saved on the phone and posted once it's done. They never go on the keyboard board.
+
 ## What it stores
 
-One row per finished race: initials, score, WPM, accuracy, race length, which sentences, finishing place and when. Quitting mid-race doesn't post anything.
+One row per finished race: initials, score, WPM, accuracy, race length, which sentences, finishing place, `device` (`desktop` for a real keyboard, `mobile` for a phone or tablet's on-screen keyboard) and when. The two devices are separate leaderboards. Quitting mid-race doesn't post anything.
 
 **Score = WPM × (accuracy ÷ 100)²**, rounded. The Worker works the score out itself from the WPM and accuracy, rather than trusting the number it's sent.
 
@@ -68,9 +79,11 @@ npx wrangler d1 execute gnomageddon --remote --command "SELECT * FROM scores ORD
 
 | | |
 |---|---|
-| `POST /api/scores` | `{ initials, wpm, acc, secs, series, place }` → `{ entry, rank, of, prevBest, isBest }` |
-| `GET /api/top?secs=60&limit=15` | the best races at that length (`secs=0` for all lengths) → `{ rows }` |
-| `GET /api/history?initials=ABC&limit=30` | one driver's races, newest first, plus their best at each length → `{ initials, rows, stats }` |
+| `POST /api/scores` | `{ initials, wpm, acc, secs, series, place, device }` → `{ entry, rank, of, prevBest, isBest }` |
+| `GET /api/top?secs=60&limit=15&device=mobile` | the best races at that length (`secs=0` for all lengths) → `{ rows }` |
+| `GET /api/history?initials=ABC&limit=30&device=mobile` | one driver's races, newest first, plus their best at each length → `{ initials, rows, stats }` |
+
+`device` is `desktop` (the default when it's left out) or `mobile`; ranks, tops and histories only ever look at one.
 
 ## Trying it on your own computer
 

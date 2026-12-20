@@ -70,11 +70,13 @@ export class HomeScreen {
       soundBtn.textContent = s.settings.sound ? '🔊' : '🔇';
     }, 'small');
     soundBtn.title = 'Sound on or off';
+    const rage = button('🔥 Gnomageddon', () => { sfx.vroom(); this.game.go('rage'); }, 'small rage-link');
+    rage.title = 'The grown-ups\' typing race (works on phones too)';
     const top = h('div', { class: 'topbar' },
       h('div', { class: 'nameplate' }, s.gnomeName),
       this.acornEl,
       h('div', { class: 'spacer' }),
-      soundBtn, this.holdButton('Grown-ups', () => openParent(this.game)));
+      rage, soundBtn, this.holdButton('Grown-ups', () => openParent(this.game)));
 
     this.statEls = {};
     const stats = h('div', { class: 'stats' });
@@ -328,7 +330,7 @@ export class HomeScreen {
 
 export function needKeyboardNote() {
   return matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches
-    ? h('p', { class: 'kb-note' }, '⌨️ The typing games need a real keyboard. Plug one in, or play on a computer!')
+    ? h('p', { class: 'kb-note' }, '⌨️ The typing games need a real keyboard. Plug one in, or play on a computer! (Grown-ups: 🔥 Gnomageddon, up top, works on a phone.)')
     : null;
 }
 export { toast };
